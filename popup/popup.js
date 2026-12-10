@@ -324,10 +324,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     const quotaInfoRow = document.getElementById('quota-info-row');
     if (quotaText) {
       if (currentUsername) {
-        quotaText.textContent = `Connected as @${currentUsername} (Unlimited)`;
+        quotaText.textContent = `Connected as @${currentUsername} (10 links / minute)`;
         if (quotaInfoRow) quotaInfoRow.classList.add('connected');
       } else {
-        quotaText.textContent = 'Guest users get 10 URLs / 1 day';
+        quotaText.textContent = 'Guests: 5 links / minute';
         if (quotaInfoRow) quotaInfoRow.classList.remove('connected');
       }
     }
@@ -508,7 +508,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         /too many/i.test(err.message || '');
 
       if (isRateLimit) {
-        showToast('Too many attempts (429): Guest users get 10 URLs / 1 day', true);
+        showToast(err.message || 'Too many attempts (429). Please try again shortly.', true);
         if (typeof chrome !== 'undefined' && chrome.notifications) {
           chrome.notifications.create(
             `shawty_popup_429_${Date.now()}`,
@@ -516,7 +516,7 @@ document.addEventListener('DOMContentLoaded', async () => {
               type: 'basic',
               iconUrl: chrome.runtime.getURL('icons/icon128.png'),
               title: 'Too Many Attempts (429)',
-              message: 'URL shortening failed: Too many attempts (429). Guest users get 10 URLs / 1 day. Connect your GitHub account in settings.',
+              message: `URL shortening failed: ${err.message || 'Too many attempts (429).'}`,
               priority: 1,
               requireInteraction: false,
             },

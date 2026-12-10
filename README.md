@@ -37,7 +37,7 @@ If you find Shawty helpful or use it in your daily browsing:
   - **Shorten View**: Manual input with URL validation, quota indicators, and recent shortened link card.
   - **Recent Links View**: History of your last 25 shortened links with source attribution tags (`[Page Copy]`, `[Manual Input]`, `[Context Menu]`).
 - **Quota & Tier System**:
-  - **Guest Tier**: **10 URLs / 1 day** with automatic `X-Guest-ID` tracking.
+  - **Guest Tier**: **5 shortens / minute** (RLaaS `/guest/shorten`) with automatic `X-Guest-ID` tracking.
   - **Connected Account Tier**: **Unlimited URLs** + cloud link synchronization.
   - **429 Rate Limit Notifications**: If the daily limit is hit, non-intrusive desktop notifications and status badges (`!`) alert you immediately.
 - **Dynamic Connection Monitoring**: Live health check badge showing whether the backend API is online or unreachable.
@@ -147,10 +147,10 @@ Candidate Input (Copied URL / Context Menu / Manual Form)
 ```
 
 ### Rate Limiting & Quotas:
-- **Guest Users**: Default quota is **10 URLs per 1 day**.
+- **Guest Users**: Limit is **5 shortens per minute** (connected users: 10 per minute).
 - **Rate Limit Trigger (HTTP 429)**:
   - Background Service Worker displays a desktop notification:  
-    *`URL shortening failed: Too many attempts (429). Guest users get 10 URLs / 1 day.`*
+    *`URL shortening failed: the server rate-limit message (HTTP 429).`*
   - Badge turns to a red alert mark (`!`).
   - Popup manual form shows a dedicated error toast with upgrade instructions.
 - **Connect GitHub Account**: Open Extension Settings (⚙️ icon) > enter your GitHub username > click **Connect**. Once verified (via Star/Fork), your limit is upgraded to unlimited.

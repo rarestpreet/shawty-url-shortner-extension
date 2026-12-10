@@ -165,7 +165,7 @@ export async function processCommonUrlPipeline(candidateText, source = 'page_cop
       await setBadge('!', '#ef4444');
       showNotification(
         'Too Many Attempts (429)',
-        'URL shortening failed: Too many attempts (429). Guest users get 10 URLs / 1 day. Connect your GitHub account in extension settings.'
+        `URL shortening failed: ${err.message || 'Too many attempts (429).'}`
       );
     }
     return null;

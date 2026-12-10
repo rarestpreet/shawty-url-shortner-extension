@@ -42,13 +42,14 @@ async function tryFetchShorten(endpoint, payload) {
     if (!response.ok) {
       const isRateLimit = response.status === 429;
       const defaultMsg = isRateLimit
-        ? 'Too many attempts (429): Guest users get 10 URLs / 1 day.'
+        ? 'Too many attempts (429). Please try again shortly.'
         : `Server returned status ${response.status}`;
       const errorMsg = json.error || json.message || defaultMsg;
       const error = new Error(errorMsg);
       error.status = response.status;
       error.statusCode = response.status;
       error.isRateLimited = isRateLimit;
+      error.retryAfterMs = json.retryAfterMs || (Number(response.headers.get('Retry-After')) * 1000) || null;
       throw error;
     }
     return json.data || json;
