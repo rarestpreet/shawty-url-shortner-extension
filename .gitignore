@@ -9,3 +9,6 @@ Thumbs.db
 .vscode/
 .idea/
 *.log
+
+# k6 test results
+k6/results/
